@@ -191,3 +191,14 @@ if (quizEl) {
   }
   ask();
 }
+
+// Demana hora: obre l'agenda de Nuclisoftware en una finestra emergent (com la web actual).
+// Si el navegador la bloqueja, el botó segueix el seu enllaç normal.
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-cita]');
+  if (!a) return;
+  const url = 'https://nuclisoftware.es/ajax/citaonline/pedirHora.php?idCliente=c56fe9b7038887c9325ac51cb7778585-2&idioma=cat';
+  const w = Math.min(560, screen.availWidth), h = Math.min(820, screen.availHeight);
+  const win = window.open(url, 'citaonline', `width=${w},height=${h},left=${Math.max(0,(screen.availWidth-w)/2)},top=${Math.max(0,(screen.availHeight-h)/2)},scrollbars=yes,resizable=yes`);
+  if (win) { e.preventDefault(); win.focus(); }
+});
