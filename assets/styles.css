@@ -204,7 +204,11 @@ blockquote footer{background:none}
 .float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#128C4B;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.4)}
 
 @media(max-width:980px){
- .burger{display:block;font:700 1rem Figtree,sans-serif;background:none;border:2px solid var(--deep);color:var(--deep);border-radius:30px;padding:8px 18px}
+ .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 12px;background:none;border:2px solid var(--deep);border-radius:50%;cursor:pointer}
+ .burger span{display:block;height:2px;background:var(--deep);border-radius:2px;transition:transform .25s,opacity .2s}
+ .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .burger[aria-expanded=true] span:nth-child(2){opacity:0}
+ .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
  nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);flex-direction:column;align-items:stretch;gap:14px;padding:20px 24px 28px;max-height:calc(100vh - 80px);overflow:auto;box-shadow:0 20px 30px -20px rgba(4,40,39,.4)}
  nav.open{display:flex}
  .menu>div{position:static;box-shadow:none;padding:8px 0 0;background:none}
@@ -306,3 +310,7 @@ blockquote footer span{font-weight:400;color:#3d5a59}
 @media(max-width:980px){.faqlayout,.person,.person.flip{grid-template-columns:minmax(0,1fr)}
  .faqnav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}.faqnav button{flex:none;white-space:nowrap}
  .person.flip .ph{order:0}}
+
+.bookgo{background:#fff;border:1px solid #d7ebe9;border-radius:20px;padding:40px 32px;box-shadow:0 30px 60px -36px rgba(4,40,39,.4);display:grid;gap:18px;max-width:720px}
+.bookgo ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.bookgo .btn{justify-self:start}
